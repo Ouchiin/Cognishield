@@ -1,0 +1,14 @@
+{
+  "name": "cognishield",
+  "version": "0.1.0",
+  "description": "AI 投顾决策自主性评估与 Agent 护栏（纯前端研究工具）",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node tests/run-smoke.js",
+    "check": "for f in js/*.js; do node --check \"$f\" || exit 1; done && echo 'syntax OK'"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

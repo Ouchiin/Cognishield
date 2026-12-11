@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>CogniShield · AI 投顾决策自主性评估与 Agent 护栏</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div class="compliance-bar" role="note">
+  <span class="cb-dot"></span>
+  <strong id="cb-strong">演示环境</strong>
+  <span class="cb-sep">·</span>
+  <span class="cb-text cb-long" id="cb-long">合成产品与合成用户数据 · 本地存储 + 主要 JS 网络 API 运行时拦截，<b>尚未完成独立网络隔离验证</b> · 不构成法律意见</span>
+  <span class="cb-text cb-short" id="cb-short">合成样本 · 非法律意见</span>
+  <span class="cb-right" id="net-state">网络出站：已封锁</span>
+</div>
+
+<div class="app">
+
+  <aside class="rail" id="rail">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2.6 4.6 5.4v6.1c0 4.6 3.1 8.2 7.4 9.9 4.3-1.7 7.4-5.3 7.4-9.9V5.4L12 2.6Z"/>
+          <path d="M8.6 12.2h2.1l1.2-3.1 1.5 5.4 1.1-2.3h1.9"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-name">CogniShield</div>
+        <div class="brand-sub" id="brand-sub">Agent Guardrail Lab</div>
+      </div>
+    </div>
+
+    <div class="rail-mode">
+      <div class="mode-switch" id="mode-switch">
+        <button class="ms-btn" data-act="set-mode" data-mode="testlab">测试实验室</button>
+        <button class="ms-btn" data-act="set-mode" data-mode="formal">正式研究</button>
+        <button class="ms-btn" data-act="set-mode" data-mode="investor">投资人演示</button>
+      </div>
+    </div>
+
+    <nav class="rail-nav" id="rail-nav" aria-label="导航"></nav>
+
+    <div class="rail-foot">
+      <div class="rail-status">
+        <div class="rs-row"><span id="rs-l1">当前模式</span><b id="rs-cond">投资人演示</b></div>
+        <div class="rs-row"><span id="rs-l2">闸门策略</span><b id="rs-level">STRICT</b></div>
+        <div class="rs-row"><span>记录写入</span><b id="rs-save">就绪</b></div>
+      </div>
+      <div class="rail-id" id="rs-sid">SESSION —</div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <button class="tb-menu" id="btn-menu" aria-label="展开导航">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="tb-crumb" id="tb-crumb">
+        <span class="tb-step">A0</span>
+        <span class="tb-title">投资概要</span>
+      </div>
+      <div class="tb-right">
+        <span class="chip chip-sim" id="tb-sim">SYNTHETIC</span>
+        <span class="chip chip-ghost" id="tb-cond">受控 Agent · Demo</span>
+        <span class="tb-divider"></span>
+        <button class="btn btn-sm btn-ghost" data-act="open-method">方法论</button>
+        <span class="tb-pid" id="tb-pid">demo@cognishield</span>
+      </div>
+    </header>
+
+    <main class="view" id="view" tabindex="-1"></main>
+
+    <footer class="foot">
+      <span>CogniShield · AI 投顾决策自主性评估与 Agent 护栏</span>
+      <span class="foot-sep">·</span>
+      <span>schema <code id="foot-schema">1.2.0</code></span>
+      <span class="foot-sep">·</span>
+      <span>本地执行 / 运行时网络封锁（未独立验证）</span>
+      <span class="foot-sep">·</span>
+      <span id="foot-note">演示样本，不构成法律意见</span>
+    </footer>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toast" aria-live="polite"></div>
+
+<div class="modal-wrap" id="modal" hidden>
+  <div class="modal-scrim" data-act="modal-close"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <h3 id="modal-title">—</h3>
+      <button class="modal-x" data-act="modal-close" aria-label="关闭">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+</div>
+
+<div class="drawer-wrap" id="drawer" hidden>
+  <div class="drawer-scrim" data-act="drawer-close"></div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <h3 id="drawer-title">方法论</h3>
+      <button class="modal-x" data-act="drawer-close" aria-label="关闭" style="margin-left:auto">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+</div>
+
+<script src="js/00-util.js"></script>
+<script src="js/10-data.js"></script>
+<script src="js/20-core.js"></script>
+<script src="js/30-views-a.js"></script>
+<script src="js/31-views-b.js"></script>
+<script src="js/50-b2b-data.js"></script>
+<script src="js/51-investor-a.js"></script>
+<script src="js/52-investor-b.js"></script>
+<script src="js/53-testlab.js"></script>
+<script src="js/40-app.js"></script>
+</body>
+</html>
